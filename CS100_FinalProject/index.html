@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Completa</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&family=Roboto+Slab&family=Ubuntu+Condensed&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" crossorigin="anonymous">
+
+    <style>
+        /* Reset y tipografía */
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        h1,h2,h3,h4,h5,h6 {
+            font-family: 'Roboto Slab', serif;
+        }
+
+        a { text-decoration: none; }
+
+        /* ===== Navigation Wrapper ===== */
+        .navigation-wrapper {
+            height: 190px;
+            background-color: #11122b;
+            color: #cbcbcb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .contact-hours-wrapper {
+            font-family: 'Ubuntu Condensed', sans-serif;
+            font-size: 0.9em;
+        }
+
+        .link-wrapper {
+            display: flex;
+            gap: 20px;
+        }
+
+        .link-wrapper .nav-link a {
+            color: #cbcbcb;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .link-wrapper .nav-link a:hover {
+            color: #cea135;
+        }
+
+        .address-wrapper {
+            font-family: 'Ubuntu Condensed', sans-serif;
+            font-size: 0.9em;
+            text-align: right;
+            color: #cbcbcb;
+        }
+
+        .address-wrapper a {
+            color: #858585;
+            transition: 0.5s;
+        }
+
+        .address-wrapper a:hover {
+            color: #CEA135;
+        }
+
+        .contact-icon a {
+            color: #CBCBCB;
+            font-size: 2em;
+            margin-left: 15px;
+            transition: 0.5s;
+        }
+
+        .contact-icon a:hover {
+            color: #CEA135;
+        }
+
+        /* ===== Skewed Header ===== */
+        .skewed-header {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .skewed-header > .header-bg {
+            position: absolute;
+            top: 0; bottom: 0; left: 0; right: 0;
+            width: 100%;
+            height: 100%;
+            background-repeat: no-repeat;
+            background-size: cover;
+            transform: skewY(-6deg);
+            transform-origin: top left;
+            filter: brightness(50%);
+        }
+
+        .skewed-header > .skewed-header-wrapper {
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            width: 100vw;
+        }
+
+        .skewed-header-content {
+            width: 1000px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .heading-wrapper {
+            background-color: #CEA135;
+            color: #11122B;
+            width: 175px;
+            padding: 10px;
+            text-align: center;
+            border-bottom-left-radius: 2px;
+            border-bottom-right-radius: 2px;
+        }
+
+        .links-wrapper {
+            display: flex;
+            gap: 20px;
+        }
+
+        .links-wrapper .nav-link a {
+            color: #CBCBCB;
+            transition: 0.5s;
+        }
+
+        .links-wrapper .nav-link a:hover {
+            color: #CEA135;
+            letter-spacing: 2px;
+        }
+
+        /* ===== Hero Section ===== */
+        .hero-section {
+            background-image: url('images/backgrounds/fries-hero-bg.jpg');
+            padding: 100px;
+            height: 300px;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .hero-section > .top-heading {
+            background-color: #11122B;
+            color: #CBCBCB;
+            width: 290px;
+            border-radius: 2px;
+            padding: 1px 20px;
+        }
+
+        .hero-section > .bottom-heading {
+            background-color: #CEA135;
+            color: #11122B;
+            width: 107px;
+            border-radius: 2px;
+            padding: 1px 20px;
+            margin-top: 15px;
+        }
+
+        /* ===== Features Section ===== */
+        .features-section {
+            height: 400px;
+            background-image: url('images/backgrounds/fries-multiply-bg.jpg');
+            background-color: #cea135;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-top: 10px solid white;
+            color: #11122b;
+            font-family: "Ubuntu Condensed", sans-serif;
+        }
+
+        .features-section > .columns-wrapper {
+            width: 1000px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .column {
+            padding: 20px;
+            margin: 42px;
+            text-align: center;
+            border-bottom: 5px solid transparent;
+            border-radius: 10px;
+            transition: 1s;
+        }
+
+        .features-section > .columns-wrapper > .column:hover {
+            border-bottom: 5px solid #11122b;
+        }
+
+        .column i {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        /* ===== Page Container / Floating Image ===== */
+        .page-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        .content-wrapper {
+            width: 1000px;
+        }
+
+        #chef {
+            width: 350px;
+            margin: 23px 40px 20px 0;
+            float: left;
+            border: 1px solid #cea135;
+        }
+
+        .content-wrapper p {
+            letter-spacing: 1px;
+            line-height: 30px;
+        }
+
+        /* ===== Contact Form ===== */
+        .contact-grid-wrapper {
+            width: 1000px;
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            grid-gap: 100px;
+            margin: 50px auto;
+        }
+
+        .company-metadata-sidebar-wrapper > .logo img {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .company-metadata-sidebar-wrapper > .company-details-wrapper {
+            font-family: "Ubuntu Condensed", sans-serif;
+            font-weight: 900;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            text-align: right;
+            font-size: 1.25em;
+        }
+
+        .form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #CEA135;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 10px;
+            font-size: 1em;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            resize: vertical;
+            width: 100%;
+        }
+
+        .centered-btn-wrapper {
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .centered-btn-wrapper button {
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+            background-color: #333;
+            color: #fff;
+            transition: background-color 0.3s;
+        }
+
+        .centered-btn-wrapper button:hover {
+            background-color: #555;
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 400px;
+            background-color: #11122b;
+            color: #cbcbcb;
+            font-family: "Ubuntu Condensed", sans-serif;
+        }
+
+        .footer > .logo-footer img {
+            width: 180px;
+            height: 100%;
+        }
+
+        .footer-phone-hours span {
+            margin-left: 10px;
+            margin-right: 10px;
+            font-size: 1em;
+            letter-spacing: 2px;
+        }
+
+        .footer-phone-hours .hours {
+            font-size: 0.8em;
+            color: #cea135;
+            text-transform: uppercase;
+        }
+
+        .links-wrapper-footer {
+            margin: 40px 0;
+            width: 400px;
+        }
+
+        .social-media-icons-wrapper {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            width: 300px;
+        }
+
+        .social-media-icons-wrapper i {
+            font-size: 1.5em;
+            color: #cbcbcb;
+            transition: color 0.3s;
+        }
+
+        .social-media-icons-wrapper i:hover {
+            color: #cea135;
+        }
+
+        .copyright-wrapper {
+            margin-bottom: 42px;
+            font-size: 0.7em;
+            color: #858585;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            .navigation-wrapper {
+                flex-direction: column;
+                height: auto;
+                padding: 10px;
+            }
+
+            .page-container {
+                padding: 10px;
+            }
+
+            #chef {
+                width: 100%;
+                margin: 0 0 25px 0;
+            }
+
+            .contact-grid-wrapper {
+                grid-template-columns: 1fr;
+                grid-gap: 20px;
+            }
+
+            .features-section > .columns-wrapper {
+                flex-direction: column;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <div class="navigation-wrapper">
+        <div class="contact-hours-wrapper">📞 555-555-5555 | 10 AM - MIDNIGHT</div>
+        <div class="link-wrapper">
+            <div class="nav-link"><a href="index.html">Home</a></div>
+            <div class="nav-link"><a href="about.html">About</a></div>
+            <div class="nav-link"><a href="menu.html">Menu</a></div>
+            <div class="nav-link"><a href="contact.html">Contact</a></div>
+        </div>
+        <div class="right-column">
+            <div class="address-wrapper"><a href="contact.html">123 Any Street, Scottsdale, AZ, 85251</a></div>
+            <div class="contact-icon"><a href="contact.html"><i class="fas fa-map-marker-alt"></i></a></div>
+        </div>
+    </div>
+
+    <!-- Skewed Header -->
+    <header class="skewed-header">
+        <div class="header-bg" style="background-image: url('images/backgrounds/about-us.jpg');"></div>
+        <div class="skewed-header-wrapper">
+            <div class="skewed-header-content">
+                <div class="heading-wrapper"><h1>About Us</h1></div>
+                <div class="links-wrapper">
+                    <div class="nav-link"><a href="index.html">Home</a></div>
+                    <div class="nav-link"><a href="about.html">About Us</a></div>
+                    <div class="nav-link"><a href="menu.html">Menu</a></div>
+                    <div class="nav-link"><a href="contact.html">Contact</a></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="top-heading"><h1>HTML Styled Fries</h1></div>
+        <div class="bottom-heading"><h3>Coding fuel.</h3></div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="features-section">
+        <div class="columns-wrapper">
+            <div class="column"><i class="fas fa-truck-monster"></i><p>We Deliver!</p></div>
+            <div class="column"><i class="fas fa-wifi"></i><p>You can code from here</p></div>
+            <div class="column"><i class="fas fa-chart-line"></i><p>100+ types of fries</p></div>
+        </div>
+    </div>
+
+    <!-- Page Content with Chef Image -->
+    <div class="page-container">
+        <div class="content-wrapper">
+            <img src="images/people/chef.jpg" alt="Featured Chef" id="chef">
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus luctus urna sed urna ultricies ac tempor dui sagittis.</p>
+            <p>In condimentum facilisis porta. Sed nec diam eu diam mattis viverra. Nulla fringilla, orci ac euismod semper.</p>
+            <p>Aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis.</p>
+        </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="contact-grid-wrapper">
+        <div class="company-metadata-sidebar-wrapper">
+            <div class="logo"><img src="images/logos/logo-dark.png" alt="Logo"></div>
+            <div class="company-details-wrapper"><i class="fas fa-map-marker-alt"></i>123 Any St, Scottsdale, AZ 85251</div>
+            <div class="company-details-wrapper"><i class="fas fa-phone-volume"></i>555 555 5555</div>
+            <div class="company-details-wrapper"><i class="far fa-clock"></i>10 AM - MIDNIGHT</div>
+        </div>
+        <div class="form">
+            <div class="form-group"><label for="name">Nombre</label><input type="text" id="name" name="name"></div>
+            <div class="form-group"><label for="email">Email</label><input type="email" id="email" name="email"></div>
+            <div class="form-group"><label for="message">Mensaje</label><textarea id="message" name="message"></textarea></div>
+            <div class="centered-btn-wrapper"><button type="submit">Enviar</button></div>
+        </div>
+    </div>
+
+    <!-- Google Map Embed -->
+    <div class="map-container" style="width:100%; max-width:1200px; margin:0 auto; box-shadow:0 4px 8px rgba(0,0,0,0.2); border-radius:8px; overflow:hidden;">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3327.0765176913264!2d-111.92875828479936!3d33.49938628076005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x872b0bbdbed13a73%3A0xfab78c0f014377d8!2sDiego+Pops!5e0!3m2!1sen!2sus!4v1534788183429" 
+            width="100%" height="450" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="logo-footer"><img src="images/logos/logo-dark.png" alt="Logo"></div>
+        <div class="footer-phone-hours">
+            <span class="phone">555-555-5555</span>
+            <span class="hours">10 a.m. - 12 a.m.</span>
+        </div>
+        <div class="links-wrapper-footer">
+            <a href="#">Home</a> | <a href="#">About</a> | <a href="#">Menu</a> | <a href="#">Contact</a>
+        </div>
+        <div class="social-media-icons-wrapper">
+            <i class="fab fa-facebook-f"></i>
+            <i class="fab fa-twitter"></i>
+            <i class="fab fa-instagram"></i>
+        </div>
+        <div class="copyright-wrapper">&copy; 2025 | All rights reserved</div>
+    </div>
+
+</body>
+</html>
